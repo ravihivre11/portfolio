@@ -1,0 +1,43 @@
+export const projects = [
+  {
+    id: 'edizz',
+    number: '01',
+    title: 'EDIZZ',
+    subtitle: 'Educate with GenZ',
+    category: 'EdTech / AI / Web Application',
+    description: 'An AI-powered, hyper-local skill-sharing platform connecting learners with educators for practical learning.',
+    technologies: [],
+    accent: 'violet',
+    github: '',
+    live: '',
+    status: 'Details being curated',
+  },
+  {
+    id: 'abdm-health',
+    number: '02',
+    title: 'ABDM Health Records',
+    subtitle: 'Digital health records',
+    category: 'Healthcare / Digital Health / Web Application',
+    description: 'A project exploring clearer management of digital health records within the ABDM ecosystem.',
+    technologies: [],
+    accent: 'cyan',
+    github: '',
+    live: '',
+    status: 'Details being curated',
+  },
+  {
+    id: 'stepx',
+    number: '03',
+    title: 'StepX',
+    subtitle: 'Creative web initiative',
+    category: 'Web / Creative Frontend / Team Project',
+    description: 'A web and creative frontend team initiative. The product story and implementation details will be added with project assets.',
+    technologies: [],
+    accent: 'orange',
+    github: '',
+    live: 'https://stepx.co.in',
+    status: 'Live site available',
+  },
+]
+
+export const getProject = (id) => projects.find((project) => project.id === id)

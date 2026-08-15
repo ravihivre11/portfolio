@@ -1,0 +1,1060 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+/* =========================================================
+   1. DESIGN TOKENS + GLOBAL RESET
+   Change site-wide colours, radius, and spacing here.
+   ========================================================= */
+:root {
+  --black: #0a0a0a;
+  --charcoal: #111;
+  --white: #f5f5f5;
+  --muted: #8a8a8a;
+  --border: #292929;
+  --radius: 28px;
+  --pad: clamp(1.25rem, 3vw, 3.5rem);
+  font-family: Manrope, Arial, sans-serif;
+  color: var(--white);
+  background: var(--black);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #0a0a0a;
+  scroll-behavior: auto;
+}
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #0a0a0a;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+}
+::selection {
+  background: #f5f5f5;
+  color: #0a0a0a;
+}
+/* =========================================================
+   2. FIXED NAVIGATION
+   ========================================================= */
+.site-header {
+  height: 76px;
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  mix-blend-mode: difference;
+  color: white;
+}
+.wordmark {
+  font:
+    700 0.78rem "DM Mono",
+    monospace;
+  letter-spacing: -0.06em;
+}
+.wordmark span {
+  color: #a5ff3f;
+  padding: 0 2px;
+}
+nav {
+  display: flex;
+  gap: 1.7rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+nav a {
+  opacity: 0.6;
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+nav a:after {
+  content: "";
+  height: 1px;
+  background: currentColor;
+  width: 0;
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  transition: width 0.25s ease;
+}
+nav a:hover {
+  opacity: 1;
+}
+nav a:hover:after {
+  width: 100%;
+}
+.availability {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  font:
+    500 0.7rem "DM Mono",
+    monospace;
+  border-bottom: 1px solid #888;
+  padding-bottom: 3px;
+  transition: gap 0.25s ease;
+}
+.availability:hover {
+  gap: 0.55rem;
+}
+/* =========================================================
+   3. SHARED PANEL LAYOUT
+   All major sections use .panel. overflow: hidden keeps Hero
+   decorative elements, including the code editor, contained.
+   ========================================================= */
+.portfolio-main {
+  position: relative;
+}
+.panel {
+  position: relative;
+  z-index: 2;
+  margin: 0 12px 12px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+/* =========================================================
+   4. HERO SECTION
+   ========================================================= */
+.hero {
+  min-height: calc(100svh - 24px);
+  padding: clamp(6rem, 12vh, 9rem) var(--pad) 2.5rem;
+  background-color: #111;
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px),
+    radial-gradient(circle at 50% 40%, #1b1b1b 0%, #101010 55%, #080808 100%);
+  background-size:
+    52px 52px,
+    52px 52px,
+    100% 100%;
+}
+.hero-eyebrow,
+.section-index {
+  font:
+    500 0.62rem "DM Mono",
+    monospace;
+  letter-spacing: 0.04em;
+  color: #a5a5a5;
+}
+.hero-eyebrow {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+.hero-eyebrow span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a5ff3f;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(3rem, 12vh, 9rem);
+  max-width: 700px;
+}
+.hero h1,
+.section-heading h2,
+.skills h2,
+.contact h2,
+.case-hero h1,
+.case-content h2 {
+  font-size: clamp(4rem, 9.7vw, 10rem);
+  letter-spacing: -0.095em;
+  line-height: 0.82;
+  margin: 0.85rem 0 1.6rem;
+  font-weight: 800;
+}
+.hero h1 em,
+h2 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.09em;
+}
+.hero-intro {
+  width: min(370px, 100%);
+  color: #b9b9b9;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+.round-link {
+  margin-top: 1.7rem;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 1px solid #414141;
+  border-radius: 99px;
+  padding: 0.75rem 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    gap 0.25s;
+}
+.round-link:hover {
+  background: #f5f5f5;
+  color: #111;
+  gap: 1rem;
+}
+.hero-footnote {
+  position: absolute;
+  right: var(--pad);
+  bottom: 1.8rem;
+  font:
+    500 0.57rem "DM Mono",
+    monospace;
+  color: #777;
+  writing-mode: vertical-rl;
+}
+.hero-scroll-track {
+  width: 1px;
+  height: 58px;
+  background: #4b4b4b;
+  display: block;
+  margin-top: 8px;
+}
+.hero-scroll-progress {
+  width: 1px;
+  height: 100%;
+  display: block;
+  background: #eee;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+/* Hanging portrait — replace only the image asset, not this layout. */
+.portrait-system {
+  --portrait-width: clamp(170px, 22vw, 310px);
+  position: absolute;
+  z-index: 1;
+  left: calc(62% - var(--portrait-width) / 2);
+  right: auto;
+  top: 0;
+  width: var(--portrait-width);
+  height: 500px;
+  transform: rotate(2deg);
+  will-change: transform;
+}
+.portrait-string {
+  display: block;
+  margin: auto;
+  height: clamp(75px, 10vw, 130px);
+  width: 1px;
+  background: #8e8e8e;
+}
+.portrait-frame {
+  border: 8px solid #e2dfd8;
+  background: #cfcac2;
+  padding: 7px 7px 42px;
+  box-shadow: 0 18px 40px #0008;
+  transform-origin: top center;
+}
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  filter: grayscale(1);
+  background: #555;
+}
+/* Default cartoon is monochrome; Ravi's real image fades in only on hover. */
+.portrait-photo-stack {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+.portrait-photo-stack .portrait-original {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  height: 100%;
+  opacity: 0;
+  filter: none;
+  transition: opacity 0.45s ease;
+}
+.portrait-system:hover .portrait-original,
+.portrait-system:focus-within .portrait-original {
+  opacity: 1;
+}
+.portrait-caption {
+  display: block;
+  color: #111;
+  margin: 9px 2px 0;
+  font:
+    500 0.5rem "DM Mono",
+    monospace;
+  letter-spacing: 0.1em;
+}
+
+.code-visual {
+  position: absolute;
+  z-index: 3;
+  right: 4%;
+  bottom: 19%;
+  width: min(210px, 16vw);
+  padding: 0;
+  background: #151515;
+  border: 1px solid #393939;
+  border-radius: 12px;
+  box-shadow: 0 18px 35px #0008;
+  overflow: hidden;
+  transform: rotate(-5deg);
+  will-change: transform;
+}
+.editor-top {
+  height: 28px;
+  border-bottom: 1px solid #303030;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+}
+.editor-top span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #555;
+}
+.editor-top span:first-child {
+  background: #f16f61;
+}
+.editor-top span:nth-child(2) {
+  background: #e7bd4e;
+}
+.editor-top span:nth-child(3) {
+  background: #68c652;
+}
+.editor-top b {
+  margin-left: 8px;
+  font: 400 0.5rem "DM Mono";
+  color: #777;
+}
+.code-visual pre {
+  padding: 12px;
+  margin: 0;
+  color: #ccc;
+  font: 0.61rem/1.7 "DM Mono";
+  white-space: pre-wrap;
+}
+.code-visual i {
+  color: #dc7cff;
+}
+.code-visual strong {
+  color: #58a6ff;
+}
+.code-visual em {
+  color: #a5df71;
+}
+.code-visual mark {
+  background: none;
+  color: #f4b26d;
+}
+/* =========================================================
+   5. PROJECTS SECTION + PROJECT CARDS
+   ========================================================= */
+.projects,
+.skills,
+/* =========================================================
+   7. CONTACT + DECORATIVE CROWD
+   ========================================================= */
+.contact {
+  background: #f0efeb;
+  color: #101010;
+  padding: clamp(3rem, 8vw, 7rem) var(--pad);
+}
+.section-heading {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: end;
+  gap: 2rem;
+}
+.section-heading h2 {
+  font-size: clamp(3.5rem, 7.5vw, 8rem);
+  margin: 0;
+}
+.section-heading > p:last-child {
+  color: #555;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin: 0 0 0.6rem;
+}
+.project-list {
+  margin-top: 5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.project-card {
+  color: #f5f5f5;
+  min-height: 470px;
+  border-radius: 18px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  will-change: transform;
+}
+.accent-violet {
+  --accent: #ad75ff;
+  --accent-dark: #39205c;
+}
+.accent-cyan {
+  --accent: #63d8e5;
+  --accent-dark: #10535e;
+}
+.accent-orange {
+  --accent: #ff9769;
+  --accent-dark: #642a18;
+}
+.project-card {
+  background: var(--accent-dark);
+}
+.project-card-top {
+  display: flex;
+  justify-content: space-between;
+  font: 0.57rem "DM Mono";
+  color: #ffffffaa;
+}
+.project-art {
+  height: 210px;
+  position: relative;
+  overflow: hidden;
+}
+.art-orb {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--accent);
+  filter: blur(1px);
+  left: calc(50% - 70px);
+  top: 35px;
+  box-shadow: 0 0 70px var(--accent);
+  opacity: 0.9;
+}
+.art-panel {
+  position: absolute;
+  left: 10%;
+  top: 20%;
+  border: 1px solid #ffffff80;
+  background: #0004;
+  padding: 12px;
+  font: 500 0.65rem "DM Mono";
+  backdrop-filter: blur(8px);
+  transform: rotate(-9deg);
+}
+.art-line {
+  position: absolute;
+  border: 1px solid #fff8;
+  width: 130%;
+  left: -15%;
+  bottom: 30px;
+  transform: rotate(-22deg);
+}
+.project-card-bottom {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+}
+.project-card h3 {
+  font-size: 1.6rem;
+  letter-spacing: -0.08em;
+  margin: 0 0 0.5rem;
+}
+.project-card p {
+  margin: 0;
+  color: #ffffffa8;
+  font-size: 0.69rem;
+  line-height: 1.6;
+  max-width: 260px;
+}
+.project-open {
+  flex: 0 0 40px;
+  height: 40px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.project-open:hover {
+  background: white;
+  color: #111;
+}
+
+/* Shared-element-like project entry overlay, created only while opening a project. */
+.project-transition {
+  position: fixed;
+  z-index: 999;
+  display: flex;
+  overflow: hidden;
+  isolation: isolate;
+  /* Match the project-detail page base so the hand-off does not flash. */
+  background: #111;
+  color: #f5f5f5;
+  pointer-events: none;
+}
+.project-transition-number {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.5rem;
+  z-index: 2;
+  font:
+    0.65rem "DM Mono",
+    monospace;
+  color: #ffffffa8;
+}
+.project-transition-orb {
+  position: absolute;
+  top: 15%;
+  right: 6%;
+  width: min(43vw, 680px);
+  height: min(64vh, 580px);
+  border: 1px solid #ffffff25;
+  border-radius: 18px;
+  background: radial-gradient(
+    circle,
+    var(--accent),
+    var(--accent-dark) 45%,
+    #111 72%
+  );
+  opacity: 0.95;
+}
+.project-transition-copy {
+  position: relative;
+  z-index: 2;
+  align-self: flex-end;
+  padding: clamp(2rem, 6vw, 7rem);
+}
+.project-transition-copy p,
+.project-transition-copy span {
+  margin: 0;
+  color: #ffffffa8;
+  font:
+    0.65rem "DM Mono",
+    monospace;
+}
+.project-transition-copy h1 {
+  margin: 0.65rem 0;
+  font-size: clamp(3.5rem, 12vw, 12rem);
+  letter-spacing: -0.1em;
+  line-height: 0.8;
+}
+/* =========================================================
+   6. SKILLS / PORTFOLIO SHOWCASE
+   ========================================================= */
+.skills {
+  background: #181818;
+  color: #f5f5f5;
+}
+.skills-intro {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: end;
+  margin: 2rem 0 3rem;
+}
+.skills h2 {
+  font-size: clamp(3.6rem, 7vw, 7rem);
+  margin: 0;
+}
+.skills-intro p {
+  color: #999;
+  line-height: 1.6;
+  max-width: 280px;
+  font-size: 0.85rem;
+}
+.selector {
+  display: flex;
+  width: max-content;
+  padding: 4px;
+  border: 1px solid #363636;
+  border-radius: 99px;
+  gap: 2px;
+  margin-bottom: 2rem;
+}
+.selector button {
+  border: 0;
+  background: transparent;
+  color: #888;
+  padding: 0.58rem 0.82rem;
+  border-radius: 99px;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.selector .active {
+  background: #f5f5f5;
+  color: #111;
+}
+.selector small {
+  display: block;
+  font: 0.45rem "DM Mono";
+  opacity: 0.6;
+  margin-top: 2px;
+}
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid #303030;
+  border-left: 1px solid #303030;
+}
+.tech-card {
+  position: relative;
+  min-height: 112px;
+  padding: 1rem;
+  border-right: 1px solid #303030;
+  border-bottom: 1px solid #303030;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.tech-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  background: #222;
+  z-index: 1;
+}
+.tech-card span {
+  color: #777;
+  font: 0.52rem "DM Mono";
+}
+.tech-card strong {
+  font-size: 0.95rem;
+  letter-spacing: -0.04em;
+}
+.tech-card b {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  color: #888;
+}
+.skills-message {
+  min-height: 210px;
+  border: 1px solid #303030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.7rem;
+  color: #8a8a8a;
+  text-align: center;
+  font-size: 0.8rem;
+}
+.skills-message strong {
+  color: #f5f5f5;
+  font-size: 1rem;
+}
+.document-message code {
+  color: #c6ff38;
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
+}
+.document-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.45rem;
+}
+.document-actions a {
+  border: 1px solid #494949;
+  border-radius: 99px;
+  color: #f5f5f5;
+  font-size: 0.65rem;
+  padding: 0.6rem 0.8rem;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.document-actions a:hover {
+  background: #f5f5f5;
+  color: #111;
+}
+.certification-message {
+  min-height: 430px;
+  padding: 1.5rem;
+}
+.certification-image {
+  display: block;
+  width: min(100%, 620px);
+  max-height: 300px;
+  margin-top: 0.8rem;
+  object-fit: contain;
+  border: 1px solid #3a3a3a;
+  border-radius: 10px;
+}
+.contact {
+  min-height: 720px;
+  background: #c6ff38;
+  display: flex;
+  flex-direction: column;
+  color: #0a0a0a;
+}
+.contact-content {
+  margin: auto 0 auto clamp(0rem, 10vw, 12rem);
+  position: relative;
+  z-index: 1;
+}
+.contact-content > p {
+  font-size: 0.85rem;
+  max-width: 285px;
+  line-height: 1.6;
+}
+.contact h2 {
+  font-size: clamp(4rem, 8vw, 9rem);
+  margin: 1.5rem 0;
+}
+.email-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  font: 500 clamp(0.7rem, 1vw, 0.9rem) "DM Mono";
+  padding-bottom: 7px;
+  background: linear-gradient(#0a0a0a, #0a0a0a) bottom left/0% 2px no-repeat;
+  transition: background-size 0.4s ease;
+}
+.email-link:hover {
+  background-size: 100% 2px;
+}
+.social-links {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+.social-links a {
+  font-size: 0.7rem;
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+.social-links a:hover {
+  border-color: #0a0a0a;
+}
+.crowd {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  width: 55%;
+  height: 260px;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  padding: 0 3%;
+  opacity: 0.9;
+}
+.crowd i {
+  display: block;
+  width: 10%;
+  height: var(--h);
+  border-radius: 70px 70px 0 0;
+  background: #0a0a0a;
+  position: relative;
+  will-change: transform;
+}
+.crowd i:before {
+  content: "";
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0a0a0a;
+  /* Keep a visible neck gap between each head and body. */
+  top: -32%;
+  left: 23%;
+}
+.crowd i:nth-child(1) {
+  --h: 42%;
+}
+.crowd i:nth-child(2) {
+  --h: 67%;
+}
+.crowd i:nth-child(3) {
+  --h: 54%;
+}
+.crowd i:nth-child(4) {
+  --h: 77%;
+}
+.crowd i:nth-child(5) {
+  --h: 50%;
+}
+.crowd i:nth-child(6) {
+  --h: 70%;
+}
+.crowd i:nth-child(7) {
+  --h: 61%;
+}
+.crowd i:nth-child(8) {
+  --h: 80%;
+}
+.crowd i:nth-child(9) {
+  --h: 47%;
+}
+/* =========================================================
+   8. PROJECT DETAIL PAGE
+   ========================================================= */
+.project-page {
+  min-height: 100svh;
+  background: #111;
+  color: #f5f5f5;
+  padding: 2rem var(--pad) 5rem;
+}
+.back-link {
+  display: flex;
+  width: max-content;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.72rem;
+  margin: 1rem 0 5rem;
+  color: #ccc;
+}
+.case-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+}
+.case-hero h1 {
+  font-size: clamp(4rem, 9vw, 10rem);
+}
+.case-hero p:not(.section-index) {
+  color: #aaa;
+  max-width: 400px;
+  line-height: 1.6;
+}
+.case-art {
+  min-height: 380px;
+  background: radial-gradient(
+    circle,
+    var(--accent),
+    var(--accent-dark) 45%,
+    #111 72%
+  );
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+}
+.case-art span {
+  border: 1px solid #fff7;
+  padding: 1rem;
+  transform: rotate(-8deg);
+  font: 500 0.75rem "DM Mono";
+}
+.case-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin: 10rem 0 0;
+}
+.case-content h2 {
+  font-size: clamp(2.8rem, 5vw, 5.5rem);
+}
+.case-copy {
+  max-width: 450px;
+  color: #bbb;
+  line-height: 1.7;
+}
+.case-copy dl {
+  border-top: 1px solid #333;
+  margin: 2rem 0;
+}
+.case-copy dt,
+.case-copy dd {
+  display: inline-block;
+  margin: 0;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #333;
+  font-size: 0.75rem;
+}
+.case-copy dt {
+  width: 40%;
+  color: #777;
+}
+.case-copy dd {
+  width: 60%;
+}
+.project-links {
+  border-top: 1px solid #333;
+  padding-top: 1.25rem;
+  margin-top: 2rem;
+}
+.project-links .section-index {
+  margin: 0 0 1rem;
+}
+.external-link {
+  display: flex;
+  width: max-content;
+  gap: 0.4rem;
+  align-items: center;
+  color: var(--accent);
+  font-size: 0.78rem;
+  margin: 0.75rem 0;
+}
+/* =========================================================
+   9. TABLET + MOBILE RESPONSIVE OVERRIDES
+   ========================================================= */
+@media (max-width: 800px) {
+  .site-header {
+    height: 62px;
+  }
+  .site-header nav {
+    display: none;
+  }
+  .availability {
+    font-size: 0.6rem;
+  }
+  .panel {
+    margin: 0 7px 7px;
+    border-radius: 18px;
+  }
+  .hero {
+    min-height: 790px;
+    padding-top: 6.5rem;
+  }
+  .hero-copy {
+    margin-top: 4.5rem;
+  }
+  .portrait-system {
+    left: auto;
+    right: 7%;
+    width: 160px;
+    height: auto;
+  }
+  .code-visual {
+    bottom: 11%;
+    right: 18px;
+    width: 190px;
+  }
+  .section-heading,
+  .skills-intro,
+  .case-hero,
+  .case-content {
+    grid-template-columns: 1fr;
+  }
+  .section-heading {
+    gap: 1rem;
+  }
+  .section-heading > p:last-child {
+    max-width: 280px;
+  }
+  .project-list {
+    grid-template-columns: 1fr;
+    margin-top: 3rem;
+  }
+  .project-card {
+    min-height: 360px;
+  }
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact {
+    min-height: 650px;
+  }
+  .contact-content {
+    margin: auto 0 180px;
+  }
+  .crowd {
+    width: 100%;
+    height: 180px;
+  }
+  .case-hero {
+    gap: 2rem;
+  }
+  .case-art {
+    min-height: 270px;
+  }
+  .case-content {
+    margin-top: 5rem;
+    gap: 1rem;
+  }
+  .back-link {
+    margin-bottom: 3rem;
+  }
+}
+/* Small mobile refinements */
+@media (max-width: 430px) {
+  .hero h1 {
+    font-size: 4.1rem;
+  }
+  .hero-intro {
+    font-size: 0.8rem;
+    width: 55%;
+  }
+  .portrait-system {
+    left: auto;
+    right: 2%;
+    width: 135px;
+  }
+  .portrait-frame {
+    border-width: 5px;
+    padding: 5px 5px 31px;
+  }
+  .portrait-caption {
+    font-size: 0.4rem;
+  }
+  .code-visual {
+    width: 170px;
+    right: 10px;
+    bottom: 10%;
+    transform: rotate(-3deg);
+  }
+  .editor-top {
+    height: 22px;
+  }
+  .code-visual pre {
+    font-size: 0.48rem;
+    padding: 9px;
+  }
+  .project-card {
+    min-height: 330px;
+  }
+  .contact-content {
+    margin-bottom: 180px;
+  }
+  .social-links {
+    gap: 0.7rem;
+  }
+  .social-links a {
+    font-size: 0.6rem;
+  }
+  .hero-footnote {
+    display: none;
+  }
+}
+/* =========================================================
+   10. ACCESSIBILITY: REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .portrait-system,
+  .code-visual,
+  .crowd i {
+    transform: none !important;
+  }
+}
